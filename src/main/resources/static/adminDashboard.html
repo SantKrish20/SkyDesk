@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Admin Dashboard</title>
+</head>
+<body>
+
+<h2>Booking Requests</h2>
+
+<button onclick="loadBookings()">Load Bookings</button>
+
+<div id="bookings"></div>
+
+<script>
+
+function loadBookings(){
+fetch("http://localhost:8080/api/bookings")
+.then(res=>res.json())
+.then(data=>{
+let output=""
+data.forEach(b=>{
+output+=`
+<p>
+Employee : ${b.employeeName}
+<br>
+
+Flight Id : ${b.flightId}
+<br>
+Status : ${b.status}
+<br><br>
+<button onclick="approveBooking(${b.id})">Approve</button>
+<button onclick="rejectBooking(${b.id})">Reject</button>
+</p>
+
+`
+})
+document.getElementById("bookings").innerHTML=output
+})
+}
+
+function approveBooking(id){
+fetch(`http://localhost:8080/api/bookings/${id}/approve`,{
+method:"PUT"
+}).then(()=>loadBookings())
+}
+
+function rejectBooking(id){
+fetch(`http://localhost:8080/api/bookings/${id}/reject`,{
+method:"PUT"
+}).then(()=>loadBookings())
+}
+</script>
+</body>
+</html>

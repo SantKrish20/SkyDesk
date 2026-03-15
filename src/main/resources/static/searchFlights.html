@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Search Flights</title>
+</head>
+
+<body>
+
+<h2>Search Flights</h2>
+
+<input id="source" placeholder="Source">
+<input id="destination" placeholder="Destination">
+
+<button onclick="search()">Search</button>
+
+<div id="result"></div>
+
+<script>
+
+function search(){
+
+let source=document.getElementById("source").value
+let destination=document.getElementById("destination").value
+
+fetch(`http://localhost:8080/api/flights/search?source=${source}&destination=${destination}`)
+
+.then(res=>res.json())
+
+.then(data=>{
+
+let output=""
+
+data.forEach(flight=>{
+
+output+=`
+
+<p>
+Flight : ${flight.flightName} <br>
+Price : ${flight.price} <br>
+Seats Available : ${flight.availableSeats}
+
+<br><br>
+
+<button onclick="book(${flight.id})">Book</button>
+
+</p>
+
+`
+
+})
+
+document.getElementById("result").innerHTML=output
+
+})
+
+}
+
+function book(id){
+
+localStorage.setItem("flightId",id)
+window.location.href="/booking.html"
+
+
+}
+
+</script>
+
+</body>
+</html>
